@@ -2,6 +2,7 @@
 
 namespace App\Library\Database;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -13,8 +14,8 @@ use Illuminate\Database\Eloquent\Model;
  * @property string|null    $content
  * @property string|null    $color
  * @property bool           $is_archived
- * @property string         $created_datetime
- * @property string|null    $updated_datetime
+ * @property Carbon         $created_datetime
+ * @property Carbon|null    $updated_datetime
  */
 class Card extends Model {
     /**

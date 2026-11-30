@@ -50,7 +50,7 @@ abstract class ParameterAbstract {
         // Значение по умолчанию подставляем только если параметр не передан
         $unverifiedParameterValue = $unverifiedData[$parameterName] ?? null;
         if (!$isValueSet && $this->defaultValue) {
-            $unverifiedParameterValue = $this->defaultValue;
+            $unverifiedParameterValue = $this->defaultValue['default'];
         }
 
         // Некоторые параметры не принимают null

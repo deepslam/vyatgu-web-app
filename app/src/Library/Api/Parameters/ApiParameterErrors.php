@@ -9,6 +9,8 @@ class ApiParameterErrors {
     public const string INVALID_FLOAT            = 'invalid_float';
     public const string INVALID_INTEGER          = 'invalid_integer';
     public const string INVALID_BOOLEAN          = 'invalid_boolean';
+    public const string INVALID_ARRAY            = 'invalid_array';
+    public const string EMPTY_ARRAY              = 'empty_array';
     public const string INVALID_DATETIME         = 'invalid_datetime';
     public const string INVALID_DATETIME_FORMAT  = 'invalid_datetime_format';
     public const string CANNOT_BE_PAST           = 'cannot_be_past';

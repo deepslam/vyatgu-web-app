@@ -4,7 +4,9 @@ namespace App\Library\Api\Requests;
 
 use App\Library\Api\Parameters\ParameterAbstract;
 use App\Library\Auth\UserAuth;
+use App\Library\Database\Board;
 use App\Library\Database\User;
+use App\Library\Exceptions\NotFoundApiException;
 use App\Library\Exceptions\ParametersValidationApiException;
 use App\Library\Exceptions\UnauthorizedApiException;
 use App\Library\Framework\Routing\HttpMethodsEnum;
@@ -56,5 +58,22 @@ abstract class RequestAbstract {
         if (!$this->user) {
             throw new UnauthorizedApiException('Unauthorized user');
         }
+    }
+
+    protected function requireBoardExistsAndOwnedByUser(int $boardId): Board {
+        if (!$this->user) {
+            throw new UnauthorizedApiException('Unauthorized user');
+        }
+
+        $board = Board::where([
+            'board_id'      => $boardId,
+            'owner_user_id' => $this->user->user_id,
+        ])->first();
+
+        if (!$board) {
+            throw new NotFoundApiException('Board not found');
+        }
+
+        return $board;
     }
 }

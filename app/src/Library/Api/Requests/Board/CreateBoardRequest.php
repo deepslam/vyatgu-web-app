@@ -8,11 +8,7 @@ use App\Library\Api\Requests\RequestAbstract;
 use App\Library\Database\Board;
 
 final class CreateBoardRequest extends RequestAbstract {
-    private Board $board;
-
-    public function getBoard(): Board {
-        return $this->board;
-    }
+    public private(set) Board $board;
 
     public function validate(): void {
         $this->requireAuthUser();
